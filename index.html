@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f315d">
+<title>Heartify — Make someone feel special</title>
+<style>
+:root{--ink:#321b2a;--muted:#806b78;--pink:#c34e82;--rose:#f7dce8;--cream:#fff9fb;--line:#f0dce5;--card:#fff;--shadow:0 16px 50px #67294712}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff7fa,#fff 55%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1060px;margin:auto;padding:20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px}.brand{font-weight:900;letter-spacing:2px;color:#8f315d;font-size:20px}.brand span{color:#df7ca4}.navnote{font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(125deg,#632747,#a53d70 60%,#e58aaa);border-radius:28px;padding:clamp(25px,6vw,58px);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"♡";position:absolute;right:7%;top:-45px;font-size:240px;color:#ffffff16;transform:rotate(15deg)}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#ffdce9;font-weight:700}.hero h1{font:clamp(38px,7vw,68px)/1.04 Georgia,serif;margin:15px 0;max-width:620px}.hero p{max-width:500px;color:#ffeaf1;margin:0 0 24px}.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:99px;padding:7px 12px;font-size:12px}
+.section{margin:30px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section h2{font: bold 27px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(135px,1fr));gap:12px}.type{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;box-shadow:0 4px 18px #63274708;transition:.2s}.type:hover,.type.active{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 8px 24px #c34e8220}.type.active{background:#fff3f8;outline:2px solid #e8a5c2}.emoji{font-size:29px;display:block;margin-bottom:7px}.type b{font-size:14px}.type small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:750;color:#674456}input,textarea,select{width:100%;border:1px solid #ead5df;border-radius:12px;padding:12px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #c34e8218}textarea{resize:vertical;min-height:100px}.btn{border:0;border-radius:13px;background:var(--pink);color:white;font-weight:750;padding:13px 18px;box-shadow:0 8px 18px #c34e8230}.btn.secondary{background:#fff0f6;color:#87365d;box-shadow:none;border:1px solid #f0d3e0}.btn.dark{background:#4d263d}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hint{font-size:12px;color:var(--muted)}
+.preview{display:none;margin-top:24px}.preview.show{display:block}.previewcard{background:linear-gradient(145deg,#fff7fb,#ffe7f0);border:1px solid #f2cada;border-radius:22px;padding:26px;text-align:center;min-height:220px}.previewcard h3{font:32px Georgia,serif;margin:8px 0;color:#843454}.previewmsg{white-space:pre-wrap;max-width:620px;margin:15px auto}.preview img,.preview video{max-width:100%;max-height:250px;border-radius:14px;margin:10px auto}.heart{font-size:36px;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.15)}}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 35px}
+.hidden{display:none!important}.filelist{display:flex;gap:8px;flex-wrap:wrap}.filelist img{width:74px;height:74px;object-fit:cover;border-radius:12px}
+@media(max-width:600px){.wrap{padding:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}.hero{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand">♡ HEART<span>IFY</span></div><div class="navnote">Little moments. Big feelings.</div></nav>
+<header class="hero"><div class="eyebrow">A little magic, made personal</div><h1>Make someone<br>feel unforgettable.</h1><p>Create a birthday surprise, love letter, proposal or memory page — then share the moment.</p><span class="pill">♡ Made with love, just for them</span></header>
+
+<section class="section">
+<div class="sectionhead"><div><h2>Choose your surprise</h2><div class="muted">Pick an experience to start creating.</div></div><span class="muted">01 / 02</span></div>
+<div class="grid" id="types">
+<button class="type active" data-type="Birthday surprise"><span class="emoji">🎂</span><b>Birthday surprise</b><small>Cake, wishes & confetti</small></button>
+<button class="type" data-type="Love letter"><span class="emoji">💌</span><b>Love letter</b><small>A message from your heart</small></button>
+<button class="type" data-type="Anniversary"><span class="emoji">🥂</span><b>Anniversary</b><small>Celebrate your journey</small></button>
+<button class="type" data-type="Proposal"><span class="emoji">💍</span><b>Proposal</b><small>Ask the big question</small></button>
+<button class="type" data-type="Photo puzzle"><span class="emoji">🧩</span><b>Photo puzzle</b><small>Reveal a special memory</small></button>
+<button class="type" data-type="Photo & video"><span class="emoji">📸</span><b>Photo & video</b><small>Your memory gallery</small></button>
+<button class="type" data-type="Personalized song"><span class="emoji">🎵</span><b>Personalized song</b><small>Turn your story into lyrics</small></button>
+</div>
+</section>
+
+<section class="section panel">
+<div class="sectionhead"><div><h2>Make it yours ✨</h2><div class="muted">Add the details and see your surprise come to life.</div></div></div>
+<div class="formgrid">
+<div class="field"><label for="recipient">Recipient's name</label><input id="recipient" placeholder="e.g. Geeta"></div>
+<div class="field"><label for="sender">Your name</label><input id="sender" placeholder="Your name"></div>
+<div class="field full"><label for="message">Your message</label><textarea id="message" placeholder="Write something meaningful..."></textarea></div>
+<div class="field"><label for="theme">Design theme</label><select id="theme"><option value="rose">Romantic rose</option><option value="gold">Black & gold</option><option value="lavender">Dreamy lavender</option><option value="birthday">Birthday confetti</option></select></div>
+<div class="field"><label for="date">Special date (optional)</label><input id="date" type="date"></div>
+<div class="field full" id="uploadField"><label for="media">Add photos or a video (optional)</label><input id="media" type="file" accept="image/*,video/*" multiple><div class="hint">Files are used in this browser preview. They are not uploaded to a server.</div><div class="filelist" id="filelist"></div></div>
+<div class="field full hidden" id="songField"><label for="songStyle">Song style</label><select id="songStyle"><option>Acoustic romantic</option><option>Soft Bollywood-style ballad</option><option>Happy pop</option><option>Lo-fi dreamy</option></select><div class="hint">Heartify can prepare personalized lyrics and a music-generation prompt. Audio generation needs a connected music service.</div></div>
+</div>
+<div class="actions"><button class="btn" id="create">Create my preview →</button><button class="btn secondary" id="reset">Start over</button></div>
+<div class="preview" id="preview">
+<div class="sectionhead"><div><h2>Your surprise preview</h2><div class="muted">Try it, then save a shareable page.</div></div></div>
+<div class="previewcard" id="previewcard"><div class="heart" id="pemoji">💗</div><div class="eyebrow" style="color:#a44a72" id="pintro">A little surprise for you</div><h3 id="ptitle">For someone special</h3><div class="previewmsg" id="pmessage"></div><div id="pmedia"></div><div style="font:italic 16px Georgia;color:#843454" id="psign"></div><div id="proposal" class="hidden" style="margin-top:20px"><button class="btn" id="yes">Yes! 💗</button> <button class="btn secondary" id="no">Not yet 🙈</button><div id="answer" class="hint" style="margin-top:10px"></div></div><div id="puzzle" class="hidden" style="margin-top:16px"><button class="btn" id="reveal">Reveal the memory 💌</button><div id="puzzletext" class="hidden previewmsg"></div></div></div>
+<div class="actions"><button class="btn" id="download">Download shareable HTML page</button><button class="btn secondary" id="copy">Copy message</button></div>
+<div class="hint" style="margin-top:10px">The downloaded HTML is a standalone page you can send as a file. To get a normal public web link, upload it to a hosting service such as Netlify or GitHub Pages.</div>
+</div>
+</section>
+<div class="footer">♡ HEARTIFY · Every feeling deserves a beautiful surprise.</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let type='Birthday surprise',files=[],htmlToDownload='';
+const types=[...document.querySelectorAll('.type')];
+types.forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;types.forEach(x=>x.classList.toggle('active',x===b));$('songField').classList.toggle('hidden',type!=='Personalized song');$('uploadField').classList.toggle('hidden',type==='Personalized song');}));
+$('media').addEventListener('change',e=>{files=[...e.target.files].slice(0,8);$('filelist').innerHTML='';files.forEach(f=>{if(f.type.startsWith('image/')){let img=document.createElement('img');img.src=URL.createObjectURL(f);$('filelist').append(img)}else{let s=document.createElement('span');s.className='hint';s.textContent='🎬 '+f.name;$('filelist').append(s)}})});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function data(){return {type,name:$('recipient').value.trim()||'Someone special',sender:$('sender').value.trim()||'Someone who cares',message:$('message').value.trim()||'You make life brighter. I hope this little surprise makes you smile.',date:$('date').value,theme:$('theme').value,songStyle:$('songStyle').value}}
+function title(d){return ({'Birthday surprise':'Happy Birthday, '+d.name+'!','Love letter':'A letter for '+d.name,'Anniversary':'Our story, '+d.name,'Proposal':'One little question, '+d.name,'Photo puzzle':'A memory for '+d.name,'Photo & video':'Moments with '+d.name,'Personalized song':'A song for '+d.name})[d.type]}
+function emoji(t){return ({'Birthday surprise':'🎂','Love letter':'💌','Anniversary':'🥂','Proposal':'💍','Photo puzzle':'🧩','Photo & video':'📸','Personalized song':'🎵'})[t]}
+function songLyrics(d){return `Title: ${d.name}, My Favourite Chapter\nStyle: ${d.songStyle}\n\nVerse 1\nIn the little things, your smile shines through,\nEvery ordinary day feels new.\nA thousand memories, a sky full of stars,\nNo matter the distance, you're never far.\n\nChorus\n${d.name}, you're my favourite melody,\nA beautiful rhythm, a sweet harmony.\nThis little song carries what words can't do,\nEvery note is a reminder of you.\n\nVerse 2\n${d.message}\n\nOutro\nWith love, ${d.sender}.`;}
+function createPage(d,mediaData){let media=mediaData.map(m=>m.type.startsWith('image/')?`<img src="${m.url}" alt="Memory">`:`<video controls src="${m.url}"></video>`).join('');let extra=d.type==='Proposal'?`<button onclick="document.getElementById('ans').textContent='You just made this moment unforgettable! 💗'">Yes! 💗</button> <button onclick="document.getElementById('ans').textContent='Take your time. My feelings are here. 💌'">Not yet 🙈</button><p id="ans"></p>`:d.type==='Photo puzzle'?`<button onclick="document.getElementById('secret').hidden=false">Reveal the message 💌</button><p id="secret" hidden>${esc(d.message)}</p>`:'';let bg=d.theme==='gold'?'#251c22':d.theme==='lavender'?'#eee8ff':d.theme==='birthday'?'#fff0d8':'#fff0f6';let fg=d.theme==='gold'?'#f8dfad':'#71334f';return `<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>${esc(title(d))}</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:${bg};color:${fg};font:17px/1.6 system-ui;padding:20px"><main style="max-width:650px;width:100%;text-align:center;background:#ffffffd9;border-radius:24px;padding:28px;box-shadow:0 15px 50px #63304420"><div style="font-size:48px">${emoji(d.type)} 💗</div><small>A LITTLE SURPRISE FOR YOU</small><h1 style="font:38px Georgia,serif">${esc(title(d))}</h1>${d.date?`<p>${esc(d.date)}</p>`:''}<p style="white-space:pre-wrap">${esc(d.message)}</p>${media}<p style="font-style:italic">With love, ${esc(d.sender)}</p>${extra}<p style="font-size:11px;opacity:.65">Made with Heartify ♡</p></main></body></html>`}
+$('create').addEventListener('click',async()=>{let d=data();$('pemoji').textContent=emoji(type);$('pintro').textContent='A little surprise for '+d.name;$('ptitle').textContent=title(d);$('pmessage').textContent=d.type==='Personalized song'?songLyrics(d):d.message;$('psign').textContent='With love, '+d.sender;$('proposal').classList.toggle('hidden',type!=='Proposal');$('puzzle').classList.toggle('hidden',type!=='Photo puzzle');$('puzzletext').classList.add('hidden');$('answer').textContent='';$('pmedia').innerHTML='';let mediaData=[];for(const f of files){let url=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});mediaData.push({type:f.type,url});if(f.type.startsWith('image/')){let im=document.createElement('img');im.src=url;$('pmedia').append(im)}else{let v=document.createElement('video');v.src=url;v.controls=true;$('pmedia').append(v)}}htmlToDownload=createPage(d,mediaData);$('preview').classList.add('show');$('preview').scrollIntoView({behavior:'smooth'});});
+$('yes').addEventListener('click',()=>$('answer').textContent='You just made this moment unforgettable! 💗');$('no').addEventListener('click',()=>$('answer').textContent='Take your time. My feelings are here. 💌');$('reveal').addEventListener('click',()=>$('puzzletext').classList.remove('hidden'));$('puzzletext').textContent='The most beautiful part of my memories is you. 💗';
+$('download').addEventListener('click',()=>{if(!htmlToDownload)return;let blob=new Blob([htmlToDownload],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='heartify-surprise.html';a.click();URL.revokeObjectURL(url)});
+$('copy').addEventListener('click',async()=>{let d=data(),txt=title(d)+'\n\n'+d.message+'\n\nWith love, '+d.sender;try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied! ✓'}catch(e){prompt('Copy your message:',txt)}});
+$('reset').addEventListener('click',()=>{['recipient','sender','message','date'].forEach(id=>$(id).value='');$('media').value='';$('filelist').innerHTML='';files=[];$('preview').classList.remove('show');});
+})();
+</script>
+</body></html>
