@@ -1,164 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heartify | Make Every Moment Special</title>
+<meta name="theme-color" content="#ffe6f0">
+<title>A Surprise Made With Love</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#100d1c;color:white}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;color:#ff75ae}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:85px 20px 75px;background:radial-gradient(circle at top,#71305e,#21152f 65%,#100d1c)}
-.tag{color:#ff9bc4;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(38px,8vw,66px);margin:18px 0;font-family:Georgia,serif}
-.hero p{color:#e5cddd;max-width:520px;margin:0 auto 28px;line-height:1.7}
-.btn{border:0;background:linear-gradient(100deg,#ff579d,#b64cff);color:white;padding:15px 25px;border-radius:30px;font-weight:bold;cursor:pointer}
-section{padding:48px 7%}
-h2{text-align:center;font-family:Georgia,serif;font-size:32px}
-.sub{text-align:center;color:#c7b6c8;margin-bottom:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:#211a30;border:1px solid #49334e;border-radius:18px;padding:23px 12px;text-align:center;cursor:pointer;transition:.2s}
-.card:hover,.card.active{border-color:#ff70b0;background:#382039;transform:translateY(-3px)}
-.card span{font-size:34px;display:block;margin-bottom:12px}
-.card b{font-size:14px}
-.creator{max-width:680px;margin:auto;background:#211a30;border:1px solid #49334e;border-radius:22px;padding:24px}
-label{display:block;margin:15px 0 7px;color:#ffd3e7;font-size:13px}
-input,textarea,select{width:100%;padding:13px;border-radius:10px;border:1px solid #60465e;background:#151020;color:white}
-textarea{min-height:110px;resize:vertical}
-.creator button{margin-top:18px}
-.preview{display:none;margin:25px auto 0;max-width:680px;background:#fff0f7;color:#542541;border-radius:22px;padding:30px;text-align:center}
-.preview h3{font:34px Georgia,serif}
-.preview p{white-space:pre-wrap;line-height:1.7}
-.preview img{width:100%;max-height:250px;object-fit:contain;border-radius:14px;margin-top:12px}
-.premium{text-align:center;background:linear-gradient(120deg,#44203f,#20162e);border-radius:22px;padding:35px 20px}
-.price{font-size:42px;color:#ff91c1;font-weight:bold}
-footer{text-align:center;padding:30px;color:#a995aa;font-size:12px}
-@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.hero{padding-top:65px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--pink:#f58db8;--deep:#7d315b;--ink:#44283c;--cream:#fff9fb;--lilac:#d9c5f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff4f8;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 20%,#ffe5ef,#f5dff2 55%,#e9e4ff)}
+.lock-card{width:min(420px,100%);padding:36px 28px;text-align:center;background:#ffffffdc;border:1px solid #fff;border-radius:28px;box-shadow:0 25px 80px #77385c25;backdrop-filter:blur(12px)}
+.lock-heart{font-size:42px;animation:pulse 1.6s infinite}.lock-card h1{font:700 34px 'Playfair Display';margin:12px 0}.lock-card p{color:#916b82;font-size:13px;line-height:1.7}.lock-card input{width:100%;padding:15px;border:1px solid #edc7d9;border-radius:13px;background:#fff;margin:12px 0;outline:none;text-align:center;letter-spacing:5px}.main-btn{padding:14px 23px;border-radius:999px;background:linear-gradient(110deg,#f28eb8,#d8a8e9);color:white;font-weight:700;box-shadow:0 9px 22px #d875a844;transition:.25s}.main-btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #d875a855}.lock-card .main-btn{width:100%}#lockError{height:18px;color:#c13e72;font-size:12px}
+header{text-align:center;padding:26px 16px 8px}.tiny{font-size:11px;letter-spacing:3px;color:#b26b8e;font-weight:700}.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 65px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff3f8 48%,#f9e5f1 100%)}
+h1,h2,h3{font-family:'Playfair Display',serif}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.06;margin:18px 0 12px;max-width:850px}.hero h1 em{color:#dc75a4}.hero p{max-width:560px;color:#906d82;line-height:1.8;font-size:15px}.scroll-note{position:absolute;bottom:20px;font-size:10px;letter-spacing:2px;color:#b887a0}
+.gift-wrap{margin:32px auto 18px;position:relative;width:180px;height:160px;display:grid;place-items:end center}.gift{position:relative;width:145px;height:105px;background:linear-gradient(135deg,#ee85ad,#d75c91);border-radius:8px 8px 15px 15px;box-shadow:0 15px 25px #c35d8d44;transition:transform .5s}.gift:before{content:"";position:absolute;left:58px;top:0;width:27px;height:100%;background:#ffe5a9}.gift-lid{position:absolute;z-index:2;left:-10px;top:-18px;width:165px;height:25px;border-radius:7px;background:#f6a2c2;transition:transform .8s;transform-origin:left bottom}.gift-lid:before{content:"";position:absolute;left:68px;top:-27px;width:26px;height:52px;border:9px solid #ffe5a9;border-radius:50% 50% 0 50%;transform:rotate(22deg)}.gift.open .gift-lid{transform:translate(-22px,-65px) rotate(-25deg)}.gift.open{transform:translateY(12px) scale(.92)}.gift-spark{position:absolute;color:#e7a84f;font-size:25px;animation:twinkle 1.2s infinite alternate}.gift-spark.a{top:0;left:0}.gift-spark.b{top:5px;right:0;animation-delay:.5s}
+section.content{max-width:980px;margin:0 auto;padding:75px 20px;text-align:center}.section-tag{font-size:10px;letter-spacing:3px;color:#b56d91;font-weight:700}section h2{font-size:clamp(30px,5vw,48px);margin:12px 0 14px}section .lead{color:#96758a;font-size:14px;line-height:1.8;max-width:600px;margin:0 auto 30px}
+.cake-stage{background:linear-gradient(140deg,#fff,#ffedf4);border-radius:28px;padding:38px 15px 32px;box-shadow:0 15px 50px #a94e7b12}.cake{position:relative;width:220px;height:145px;margin:48px auto 15px}.cake-bottom,.cake-top{position:absolute;left:10px;width:200px;border-radius:12px 12px 18px 18px;background:linear-gradient(90deg,#e98eae,#ffc1d5 48%,#e88cad);box-shadow:inset 0 -9px #d8789e}.cake-bottom{height:82px;bottom:0}.cake-top{height:48px;top:15px;background:linear-gradient(90deg,#fff0f5,#fff 50%,#f9dce8);box-shadow:inset 0 -8px #f0b1ca}.icing{position:absolute;top:51px;left:18px;width:184px;height:17px;border-radius:50%;background:#fff7fa}.candle{position:absolute;z-index:4;top:-27px;width:9px;height:43px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d88bc0 5px 10px)}.candle:nth-child(1){left:70px}.candle:nth-child(2){left:105px}.candle:nth-child(3){left:140px}.flame{position:absolute;top:-16px;left:1px;width:8px;height:14px;border-radius:70% 20% 70% 20%;background:#ffb83f;transform:rotate(45deg);filter:drop-shadow(0 0 8px #ffb83f);animation:flicker .35s infinite alternate}.flame.off{display:none}.cake-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.balloons{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:720px;margin:35px auto 0}.balloon{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:float 3s ease-in-out infinite}.balloon:nth-child(even){animation-delay:-1.4s}.balloon-shape{width:74px;height:92px;border-radius:50% 50% 46% 46%;display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:inset -9px -8px 15px #00000012,0 10px 22px #a85b7a20;position:relative;transition:.25s}.balloon-shape:after{content:"";position:absolute;bottom:-8px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid currentColor;filter:brightness(.9)}.balloon:nth-child(5n+1) .balloon-shape{background:#f49abc;color:#e17ca1}.balloon:nth-child(5n+2) .balloon-shape{background:#bba6e8;color:#a18ad2}.balloon:nth-child(5n+3) .balloon-shape{background:#f6c67e;color:#e9b45f}.balloon:nth-child(5n+4) .balloon-shape{background:#8fd0bd;color:#75bca7}.balloon:nth-child(5n) .balloon-shape{background:#f4a8a9;color:#dc8d92}.balloon-shape span{color:#fff}.balloon-string{height:35px;width:1px;background:#d8a7bd}.balloon-label{font-size:9px;color:#a37a90}.balloon.popped .balloon-shape{animation:burst .35s forwards}.balloon-note{font-size:11px;color:#87536f;max-width:115px;line-height:1.4;margin-top:7px;animation:fade .3s}
+.letter-scene{background:#fff0f6;border-radius:28px;padding:45px 15px;min-height:320px;display:grid;place-items:center}.envelope{width:260px;height:170px;background:#e99aba;position:relative;cursor:pointer;box-shadow:0 15px 30px #9b547722;transition:.3s}.envelope:before{content:"";position:absolute;inset:0;background:#f6c4d7;clip-path:polygon(0 0,50% 58%,100% 0);z-index:2;transform-origin:top;transition:transform .7s}.envelope:after{content:"";position:absolute;inset:0;background:#df87ac;clip-path:polygon(0 100%,50% 43%,100% 100%);z-index:3}.letter{position:absolute;left:15px;right:15px;bottom:8px;height:145px;padding:18px;background:#fffdfc;z-index:1;transition:transform .8s;display:flex;flex-direction:column;align-items:center;justify-content:center}.letter strong{font:600 19px 'Playfair Display';color:#9c5275}.letter small{font-size:9px;color:#ae8298;margin-top:10px}.envelope.open:before{transform:rotateX(180deg);z-index:0}.envelope.open .letter{transform:translateY(-95px);height:185px;box-shadow:0 8px 25px #85465b20}.letter-message{max-width:500px;margin:25px auto 0;line-height:1.9;color:#825d73;background:#fff;padding:20px;border-radius:16px;display:none;white-space:pre-line}.letter-message.show{display:block;animation:fade .5s}
+.memory-box{border:2px dashed #e7b7ce;border-radius:24px;padding:30px 18px;background:#fffafd}.upload-btn{display:inline-block;padding:12px 18px;border-radius:99px;background:#f6d9e7;color:#8d4d6d;font-size:12px;font-weight:700;cursor:pointer}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:22px}.photo-grid img{width:100%;height:150px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px #8a4c6b18}
+.quiz{max-width:560px;margin:auto;background:white;padding:26px;border-radius:22px;box-shadow:0 12px 35px #a94e7b12}.quiz h3{font-size:24px}.quiz-options{display:grid;gap:10px}.quiz-options button{padding:13px;border-radius:12px;background:#fff1f6;color:#75405e;border:1px solid #f2d2e0}.quiz-options button:hover{background:#f6d6e5}.quiz-result{min-height:25px;color:#a14e79;font-weight:700;font-size:13px;margin-top:15px}
+footer{text-align:center;padding:35px 15px 55px;color:#ad8499;font-size:11px}.confetti{position:fixed;top:-20px;z-index:20;pointer-events:none;animation:fall 3.5s linear forwards;font-size:20px}
+@keyframes pulse{50%{transform:scale(1.15)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}@keyframes flicker{to{transform:rotate(55deg) scale(.8);opacity:.75}}@keyframes twinkle{to{transform:scale(1.4) rotate(18deg);opacity:.55}}@keyframes burst{to{transform:scale(1.8);opacity:0;filter:blur(5px)}}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:600px){.hero{min-height:90vh}.balloons{grid-template-columns:repeat(3,1fr);gap:4px}.balloon{min-height:130px}.balloon-shape{width:62px;height:78px}.content{padding:58px 16px!important}.cake{transform:scale(.9);margin-top:38px}.letter-scene{min-height:280px}.hero p{font-size:13px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">♡ HEARTIFY</div>
-<nav><a href="#create">Create</a><a href="#premium">Premium</a></nav>
-</header>
-
-<div class="hero">
-<div class="tag">MAKE YOUR FEELINGS UNFORGETTABLE</div>
-<h1>Surprise someone<br>you love. 💗</h1>
-<p>Create beautiful birthday surprises, romantic letters and unforgettable memories with your own personal touch.</p>
-<a href="#create"><button class="btn">Create Your Surprise →</button></a>
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-heart">💗</div><div class="tiny">A LITTLE SURPRISE IS WAITING</div>
+    <h1>Just for you...</h1>
+    <p>Someone made something special. Enter the secret password to open your surprise.</p>
+    <input id="passwordInput" type="password" placeholder="ENTER PASSWORD" autocomplete="off">
+    <button class="main-btn" onclick="unlock()">Unlock my surprise ♡</button>
+    <div id="lockError"></div>
+    <small style="color:#b18da2;font-size:10px">A private little moment, made with love.</small>
+  </div>
 </div>
 
-<section>
-<h2>Choose Your Experience</h2>
-<p class="sub">Every special person deserves a special surprise.</p>
-<div class="cards" id="types">
-<div class="card active" data-type="Birthday Surprise"><span>🎂</span><b>Birthday Surprise</b></div>
-<div class="card" data-type="Love Letter"><span>💌</span><b>Love Letter</b></div>
-<div class="card" data-type="Anniversary"><span>🥂</span><b>Anniversary</b></div>
-<div class="card" data-type="Proposal"><span>💍</span><b>Proposal</b></div>
-<div class="card" data-type="Photo Puzzle"><span>🧩</span><b>Photo Puzzle</b></div>
-<div class="card" data-type="Memory Gallery"><span>📸</span><b>Memory Gallery</b></div>
-<div class="card" data-type="Song Dedication"><span>🎵</span><b>Song Dedication</b></div>
-</div>
+<div id="site" class="hidden">
+<header><div class="tiny">✦ A HEARTIFY SURPRISE ✦</div></header>
+<section class="hero">
+  <div class="tiny">TODAY IS ALL ABOUT YOU</div>
+  <h1>Happy Birthday,<br><em id="heroName">Beautiful Soul</em> ♡</h1>
+  <p>आज का दिन बहुत खास है, क्योंकि आज इस दुनिया में तुम आई थीं। Get ready for a little journey full of smiles, memories and love.</p>
+  <div class="gift-wrap"><span class="gift-spark a">✧</span><span class="gift-spark b">✦</span><div class="gift" id="gift"><div class="gift-lid"></div></div></div>
+  <button class="main-btn" id="giftBtn" onclick="openGift()">Tap to open your gift 🎁</button>
+  <div class="scroll-note">SCROLL DOWN FOR YOUR SURPRISE ↓</div>
 </section>
 
-<section id="create">
-<h2>Create Something Beautiful</h2>
-<p class="sub">Your story. Your words. Your surprise.</p>
-<div class="creator">
-<label>Recipient's name</label>
-<input id="person" placeholder="Enter their name">
-<label>Your name</label>
-<input id="sender" placeholder="Enter your name">
-<label>Your personal message</label>
-<textarea id="message" placeholder="Write something from your heart..."></textarea>
-<label>Choose a theme</label>
-<select id="theme">
-<option value="#fff0f7">Romantic Pink</option>
-<option value="#fff2dc">Golden Dreams</option>
-<option value="#eee9ff">Lavender Love</option>
-</select>
-<label>Add up to 3 photos</label>
-<input type="file" id="photos" accept="image/*" multiple>
-<p style="color:#bdaabe;font-size:12px">Photos stay in this browser preview. They are not uploaded online.</p>
-<button class="btn" onclick="makeSurprise()">Create My Surprise ✨</button>
-</div>
-<div class="preview" id="preview">
-<div style="font-size:40px">💗</div>
-<h3 id="heading"></h3>
-<p id="words"></p>
-<div id="images"></div>
-<p id="signature"></p>
-<button class="btn" onclick="downloadPage()">Download Surprise Page</button>
-</div>
+<section class="content" id="cakeSection">
+  <div class="section-tag">MAKE A WISH</div><h2>One cake. A thousand wishes. 🎂</h2>
+  <p class="lead">Close your eyes, make a wish, and light up your special day. हर candle एक नई खुशी के नाम!</p>
+  <div class="cake-stage">
+    <div class="cake"><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="cake-top"></div><div class="icing"></div><div class="cake-bottom"></div></div>
+    <div class="cake-actions"><button class="main-btn" onclick="lightCandles()">🕯️ Light candles</button><button class="main-btn" onclick="blowCandles()">💨 Blow candles</button><button class="main-btn" onclick="cutCake()">🔪 Cut the cake</button></div>
+    <p id="cakeMessage" style="color:#a65e83;font-size:13px;min-height:20px;margin:18px 0 0">Your wish is waiting...</p>
+  </div>
 </section>
 
-<section id="premium">
-<div class="premium">
-<h2>Heartify Premium ✨</h2>
-<div class="price">₹49 <small style="font-size:15px">/ surprise</small></div>
-<p>More ways to make unforgettable memories.</p>
-<p>💖 Premium themes · 🎁 Special designs · 📸 More photo options</p>
-<p style="color:#c9b9ca;font-size:12px">Free preview available. Secure payment integration coming soon.</p>
-<button class="btn" disabled style="opacity:.6">Premium Coming Soon</button>
-</div>
+<section class="content">
+  <div class="section-tag">POP A LITTLE HAPPINESS</div><h2>Messages floating just for you 🎈</h2><p class="lead">Tap each balloon. हर balloon के अंदर एक छोटी सी बात छुपी है!</p>
+  <div class="balloons" id="balloons"></div>
 </section>
 
-<footer>♡ HEARTIFY · Made with love, for love.</footer>
+<section class="content">
+  <div class="section-tag">A LETTER FROM THE HEART</div><h2>Someone has written you a letter 💌</h2><p class="lead">Tap the envelope to open it. कुछ बातें दिल से, सिर्फ तुम्हारे लिए।</p>
+  <div class="letter-scene"><div class="envelope" id="envelope" onclick="openLetter()"><div class="letter"><strong>For my favourite person</strong><small>OPEN WITH LOVE ♡</small></div></div></div>
+  <div class="letter-message" id="letterMessage"></div>
+</section>
 
+<section class="content">
+  <div class="section-tag">OUR LITTLE UNIVERSE</div><h2>Memory Lane 📸</h2><p class="lead">Add your favourite photos from your phone gallery. हर तस्वीर एक कहानी है।</p>
+  <div class="memory-box"><label class="upload-btn">＋ Add your memories<input id="photoUpload" type="file" accept="image/*" multiple hidden></label><div class="photo-grid" id="photoGrid"></div><p style="font-size:10px;color:#ae8da0;margin-bottom:0">Photos are shown in this browser preview. Connect cloud storage to keep them online for shared links.</p></div>
+</section>
+
+<section class="content">
+  <div class="section-tag">HOW WELL DO YOU KNOW US?</div><h2>A tiny birthday quiz ✨</h2><p class="lead">Let's see if you can get all the answers right!</p>
+  <div class="quiz"><h3 id="quizQuestion">Ready for question one?</h3><div class="quiz-options" id="quizOptions"><button onclick="startQuiz()">Start the quiz ♡</button></div><div class="quiz-result" id="quizResult"></div></div>
+</section>
+<footer>Made with a little more heart ♡<br><br>© Heartify</footer>
+</div>
 <script>
-let selected="Birthday Surprise";
-let page="";
-document.querySelectorAll(".card").forEach(card=>{
- card.onclick=()=>{
-  document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
-  card.classList.add("active");
-  selected=card.dataset.type;
- };
-});
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function makeSurprise(){
- const name=document.getElementById("person").value.trim()||"Someone Special";
- const sender=document.getElementById("sender").value.trim()||"Someone who loves you";
- const msg=document.getElementById("message").value.trim()||"You make every moment more beautiful. 💗";
- const theme=document.getElementById("theme").value;
- const files=Array.from(document.getElementById("photos").files).slice(0,3);
- document.getElementById("photos").value="";
- document.getElementById("heading").textContent=selected+" for "+name+" 💗";
- document.getElementById("words").textContent=msg;
- document.getElementById("signature").textContent="With love, "+sender;
- document.getElementById("preview").style.background=theme;
- const images=document.getElementById("images");
- images.innerHTML="";
- const reads=files.map(file=>new Promise(resolve=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.readAsDataURL(file);
- }));
- Promise.all(reads).then(results=>{
-  results.forEach(src=>{
-   const img=document.createElement("img");
-   img.src=src;
-   images.appendChild(img);
-  });
-  page=`<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:Arial;text-align:center;padding:35px;background:${theme};color:#542541"><h1>💗 ${esc(selected)} for ${esc(name)}</h1><p style="white-space:pre-wrap">${esc(msg)}</p>${results.map(src=>`<img src="${src}" style="width:100%;max-width:500px;border-radius:15px;margin:8px">`).join("")}<h3>With love, ${esc(sender)}</h3><p>Made with Heartify ♡</p></body></html>`;
-  document.getElementById("preview").style.display="block";
-  document.getElementById("preview").scrollIntoView({behavior:"smooth"});
- });
-}
-function downloadPage(){
- if(!page)return;
- const url=URL.createObjectURL(new Blob([page],{type:"text/html"}));
- const a=document.createElement("a");
- a.href=url;a.download="heartify-surprise.html";a.click();
- URL.revokeObjectURL(url);
-}
+// PERSONALISE THESE SETTINGS BEFORE SHARING:
+const SETTINGS = {
+  password: "1234",             // Change this to your secret entry password
+  recipientName: "Geeta",       // Change the birthday person's name
+  senderName: "Someone who loves you",
+  letter: "Happy Birthday, my favourite person! ❤️\\n\\nTum meri life ka ek bahut beautiful part ho. I hope tumhari life hamesha happiness, success aur endless smiles se bhari rahe. Thank you for being you.\\n\\nMay every little wish of your heart come true. आज का दिन तुम्हारे जितना ही खूबसूरत हो.\\n\\nWith lots of love,\\nSomeone who cares for you ♡",
+  balloonNotes: ["You make ordinary days feel magical. ✨","Tumhari smile meri favourite hai. 💗","You deserve every beautiful thing. 🌷","Keep shining, birthday star! ⭐","I'm so lucky to know you. ♡"]
+};
+document.getElementById('heroName').textContent=SETTINGS.recipientName;
+function unlock(){const v=document.getElementById('passwordInput').value;if(v===SETTINGS.password){document.getElementById('lock').classList.add('hidden');document.getElementById('site').classList.remove('hidden');confetti(24);window.scrollTo(0,0)}else{document.getElementById('lockError').textContent='That password is not quite right. Try again ♡';document.getElementById('passwordInput').value=''}}
+document.getElementById('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function openGift(){const g=document.getElementById('gift');g.classList.toggle('open');document.getElementById('giftBtn').textContent=g.classList.contains('open')?'Your surprise has begun! ♡':'Tap to open your gift 🎁';if(g.classList.contains('open')){confetti(45);document.getElementById('cakeSection').scrollIntoView({behavior:'smooth'})}}
+function lightCandles(){document.querySelectorAll('.flame').forEach(x=>x.classList.remove('off'));document.getElementById('cakeMessage').textContent='Make a wish, birthday star! ✨'}
+function blowCandles(){document.querySelectorAll('.flame').forEach(x=>x.classList.add('off'));document.getElementById('cakeMessage').textContent='Wish sent to the universe! 💫';confetti(28)}
+function cutCake(){document.querySelector('.cake').animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(0)'}],{duration:650});document.getElementById('cakeMessage').textContent='Cake time! Sending you the biggest slice 🍰';confetti(32)}
+const balloons=document.getElementById('balloons');
+SETTINGS.balloonNotes.forEach((note,i)=>{const el=document.createElement('div');el.className='balloon';el.innerHTML='<div class="balloon-shape"><span>♡</span></div><div class="balloon-string"></div><div class="balloon-label">TAP ME</div>';el.addEventListener('click',()=>{if(el.classList.contains('popped'))return;el.classList.add('popped');el.querySelector('.balloon-label').textContent='';const n=document.createElement('div');n.className='balloon-note';n.textContent=note;el.appendChild(n);confetti(8)});balloons.appendChild(el)});
+function openLetter(){const env=document.getElementById('envelope');env.classList.toggle('open');const box=document.getElementById('letterMessage');if(env.classList.contains('open')){box.textContent=SETTINGS.letter;box.classList.add('show');confetti(18)}else{box.classList.remove('show')}}
+document.getElementById('photoUpload').addEventListener('change',e=>{const grid=document.getElementById('photoGrid');[...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const img=document.createElement('img');img.alt='A favourite memory';img.src=URL.createObjectURL(file);grid.appendChild(img)})});
+const questions=[{q:'What makes a birthday truly special?',a:['Expensive gifts','Love, memories and people','Lots of homework'],correct:1},{q:'What should you never stop doing?',a:['Smiling','Dreaming','Both of these'],correct:2},{q:'Your birthday wish today is...',a:['More happiness','More adventures','All the beautiful things'],correct:2}];let qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQuestion()}
+function showQuestion(){const q=questions[qi];document.getElementById('quizQuestion').textContent='Question '+(qi+1)+': '+q.q;const opts=document.getElementById('quizOptions');opts.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(i===q.correct)score++;qi++;if(qi<questions.length)showQuestion();else{document.getElementById('quizQuestion').textContent='You did it! 🎉';opts.innerHTML='<button onclick="startQuiz()">Play again ♡</button>';document.getElementById('quizResult').textContent='You got '+score+' out of '+questions.length+'! You deserve all the happiness in the world.';confetti(35)}};opts.appendChild(b)});document.getElementById('quizResult').textContent=''}
+function confetti(count){const symbols=['💗','✨','🌸','💕','✦','🎉'];for(let i=0;i<count;i++){const el=document.createElement('span');el.className='confetti';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.8+'s';el.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),4500)}}
 </script>
 </body>
 </html>
